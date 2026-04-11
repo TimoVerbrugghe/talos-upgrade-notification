@@ -8,10 +8,12 @@ on:
     paths:
       - Dockerfile
       - app/**
+      - .github/workflows/**
   pull_request:
     paths:
       - Dockerfile
       - app/**
+      - .github/workflows/**
 
 permissions:
   contents: read
