@@ -19,7 +19,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: talos-upgrade-notification
-              image: ghcr.io/timoverbrugghe/talos-upgrade-notification:latest
+              image: ghcr.io/TimoVerbrugghe/talos-upgrade-notification:latest
               securityContext:
                 allowPrivilegeEscalation: false
                 runAsNonRoot: true

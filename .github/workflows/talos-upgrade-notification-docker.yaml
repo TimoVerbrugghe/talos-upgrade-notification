@@ -5,7 +5,13 @@ on:
   push:
     branches:
       - main
+    paths:
+      - Dockerfile
+      - app/**
   pull_request:
+    paths:
+      - Dockerfile
+      - app/**
 
 permissions:
   contents: read
