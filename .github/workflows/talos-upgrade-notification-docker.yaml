@@ -21,7 +21,7 @@ env:
   # Use docker.io for Docker Hub if empty
   REGISTRY: ghcr.io
   # Build and publish this repository image as <owner>/talos-upgrade-notification
-  IMAGE_NAME: ${{ github.repository }}/talos-upgrade-notification
+  IMAGE_NAME: ${{ github.repository }}
 
 jobs:
   build-and-publish:
