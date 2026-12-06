@@ -11,13 +11,17 @@ ENTRYPOINT = Path(__file__).resolve().parents[1] / "app" / "entrypoint.sh"
 
 class EntrypointTests(unittest.TestCase):
     def run_entrypoint(self, current="v1.14.7", target="v1.14.7", *,
-                       client="v1.13.0", output=None, release=None,
+                       client="v1.13.5", output=None, release=None,
                        api_status=0, talos_status=0):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "version").write_text(
                 output if output is not None else
-                f"Client:\n\tTag: {client}\nServer:\n\tNODE: 192.0.2.1\n\tTag: {current}\n"
+                f"Client:\nTalos {client}\nServer:\n"
+                f"\tNODE:        192.0.2.1\n\tTag:         {current}\n"
+                "\tSHA:         abcdef123456\n\tBuilt:       \n"
+                "\tGo version:  go1.25.0\n\tOS/Arch:     linux/amd64\n"
+                "\tEnabled:     RBAC\n"
             )
             (root / "release").write_text(
                 release if release is not None else
@@ -63,10 +67,18 @@ exit 1
             ("v1.14.7", "v1.13.0", True),
             ("v1.15.0", "v1.14.7", False),
         ]:
-            with self.subTest(client=client, current=current):
-                result, notification = self.run_entrypoint(current, client=client)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(bool(notification), expected)
+            for two_tag in (False, True):
+                with self.subTest(client=client, current=current, two_tag=two_tag):
+                    output = (
+                        f"Client:\n\tTag: {client}\nServer:\n"
+                        f"\tNODE: 192.0.2.1\n\tTag: {current}\n"
+                    ) if two_tag else None
+                    result, notification = self.run_entrypoint(
+                        current, client=client, output=output
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(f"Current Talos version: {current}", result.stdout)
+                    self.assertEqual(bool(notification), expected)
 
     def test_semantic_upgrade_ordering(self):
         for current, target, expected in [
