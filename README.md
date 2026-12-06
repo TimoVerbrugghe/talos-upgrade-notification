@@ -6,9 +6,21 @@ Designed to run as a Kubernetes `CronJob` but also works standalone via Docker.
 
 ## How it works
 
-1. `talosctl version` is executed against the configured node and its current version tag is extracted.
-2. The latest Talos release tag is fetched by looking at latest release on GitHub.
-3. If the versions differ a Pushover notification is sent.
+1. `talosctl version` is executed against the configured node and its **Server** version tag is extracted.
+2. GitHub's latest release endpoint supplies the target; draft/prerelease responses and invalid stable version tags are rejected.
+3. A Pushover notification is sent only when the target is semantically newer than the server version. Equal or older targets do not notify. A stable release is newer than a prerelease of the same version; build metadata does not affect ordering.
+
+Failed queries, malformed API responses, and missing/invalid version data terminate with an error without sending a notification. The notification title includes current and target versions, and its message includes the official installer image and release link. Image Factory/custom installations must use their matching installer image instead.
+
+## Tests
+
+Run the isolated entrypoint tests with Python 3 and `jq` installed:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+Tests mock `talosctl` and `curl`; they do not query nodes or send real notifications.
 
 ## Prerequisites
 

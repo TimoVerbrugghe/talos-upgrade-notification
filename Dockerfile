@@ -14,7 +14,7 @@ RUN apk add --no-cache curl && \
 # ── Stage 2: runtime image ───────────────────────────────────────────────────
 FROM alpine:3.21
 
-RUN apk add --no-cache curl && \
+RUN apk add --no-cache curl jq && \
   addgroup -g 10001 appgroup && \
   adduser -D -u 10001 -G appgroup -h /home/appuser -s /bin/sh appuser
 
