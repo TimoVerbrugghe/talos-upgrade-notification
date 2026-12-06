@@ -6,7 +6,7 @@ Designed to run as a Kubernetes `CronJob` but also works standalone via Docker.
 
 ## How it works
 
-1. `talosctl version` is executed against the configured node and only its **Server** version tag is extracted, never the local client version.
+1. `talosctl version` is executed against the configured node and its **Server** version tag is extracted.
 2. GitHub's latest release endpoint supplies the target; draft/prerelease responses and invalid stable version tags are rejected.
 3. A Pushover notification is sent only when the target is semantically newer than the server version. Equal or older targets do not notify. A stable release is newer than a prerelease of the same version; build metadata does not affect ordering.
 
