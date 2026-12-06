@@ -8,11 +8,13 @@ on:
     paths:
       - Dockerfile
       - app/**
+      - tests/**
       - .github/workflows/**
   pull_request:
     paths:
       - Dockerfile
       - app/**
+      - tests/**
       - .github/workflows/**
 
 permissions:
@@ -38,6 +40,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Test upgrade notification
+        run: python3 -m unittest discover -s tests -v
 
       # Install the cosign tool except on PR
       # https://github.com/sigstore/cosign-installer
